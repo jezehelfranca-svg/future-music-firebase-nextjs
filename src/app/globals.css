@@ -489,7 +489,7 @@ a {
   letter-spacing: 0.1em;
 }
 
-.timeline-copy h3 {
+.timeline-copy :is(h2, h3) {
   margin: 0;
   font-family: Georgia, serif;
   font-size: clamp(1.6rem, 3vw, 2.5rem);
@@ -500,6 +500,20 @@ a {
 .timeline-copy p {
   margin: 12px 0 0;
   color: rgba(17, 23, 20, 0.66);
+}
+
+.timeline-copy a {
+  color: var(--coral);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.timeline-verified {
+  font-size: 0.72rem;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
 }
 
 .release-grid {
@@ -1020,7 +1034,7 @@ a {
   font-size: 0.66rem;
 }
 
-.archive-card h3 {
+.archive-card :is(h2, h3) {
   margin: 0;
   font-family: Georgia, serif;
   font-size: 1.48rem;
@@ -1210,7 +1224,7 @@ a {
   color: var(--ink-soft);
 }
 
-.episode-card h3 {
+.episode-card :is(h2, h3) {
   margin: 0;
   font-family: Georgia, serif;
   font-size: 1.36rem;
@@ -1275,7 +1289,7 @@ a {
   margin-bottom: 10px;
 }
 
-.original-card h3 {
+.original-card :is(h2, h3) {
   margin: 0;
   font-family: Georgia, serif;
   font-size: 1.72rem;
@@ -1306,6 +1320,17 @@ a {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: rgba(242, 238, 229, 0.5);
+}
+
+/* Streaming links sit on the dark card, so the ink-toned pill border is invisible. */
+.original-card .platform-list li a {
+  border-color: rgba(242, 238, 229, 0.28);
+  color: var(--white);
+}
+
+.original-card .platform-list li a:hover {
+  background: var(--gold);
+  color: var(--ink);
 }
 
 /* ===== DISCOGRAPHY GRID ===== */
@@ -1340,7 +1365,7 @@ a {
   color: var(--ink-soft);
 }
 
-.discography-entry h3 {
+.discography-entry :is(h2, h3) {
   margin: 0;
   font-family: Georgia, serif;
   font-size: 1.4rem;
@@ -1495,6 +1520,15 @@ a {
   color: rgba(242, 238, 229, 0.42);
   font-size: 0.72rem;
   line-height: 1.52;
+}
+
+/* The footer carries `.statement`, whose h2 is a full display size and overflows
+   the brand column. Size the wordmark for its own column instead. */
+.footer-brand h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 
 .footer-bottom {

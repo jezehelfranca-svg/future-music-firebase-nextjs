@@ -55,98 +55,98 @@ export default function Home() {
     process.env.NEXT_PUBLIC_YOUTUBE_URL ?? "https://www.youtube.com/@dxtrmst_Future_Music";
 
   return (
-    <main>
+    <>
       <Header />
-
-      <section className="hero shell">
-        <div className="hero-copy">
-          <p className="eyebrow">Independent music research, commentary, and creative production</p>
-          <h1>Research the music. Create possible futures.</h1>
-          <p className="hero-description">
-            Future_Music is an independent platform combining artist research, streaming analysis,
-            deep-dive commentary, and AI-assisted original music production.
-          </p>
-          <div className="hero-actions">
-            <Link className="button button-primary" href="/gwyn-dorado">
-              Explore the archive
-            </Link>
-            <a className="button button-secondary" href={youtubeUrl} target="_blank" rel="noreferrer">
-              Watch Future_Music
-            </a>
+      <main>
+        <section className="hero shell">
+          <div className="hero-copy">
+            <p className="eyebrow">Independent music research, commentary, and creative production</p>
+            <h1>Research the music. Create possible futures.</h1>
+            <p className="hero-description">
+              Future_Music is an independent platform combining artist research, streaming analysis,
+              deep-dive commentary, and AI-assisted original music production.
+            </p>
+            <div className="hero-actions">
+              <Link className="button button-primary" href="/gwyn-dorado">
+                Explore the archive
+              </Link>
+              <a className="button button-secondary" href={youtubeUrl} target="_blank" rel="noreferrer">
+                Watch Future_Music
+              </a>
+            </div>
+            <div className="hero-labels" aria-label="Site content categories">
+              <span>Verified chronology</span>
+              <span>Streaming intelligence</span>
+              <span>Original analysis</span>
+            </div>
           </div>
-          <div className="hero-labels" aria-label="Site content categories">
-            <span>Verified chronology</span>
-            <span>Streaming intelligence</span>
-            <span>Original analysis</span>
+          <HeroVisual />
+        </section>
+
+        <section className="statement" aria-label="Editorial mission">
+          <div className="shell statement-inner">
+            <p>Not another link page.</p>
+            <h2>
+              A structured record of the work, the context, and the momentum around the music.
+            </h2>
           </div>
-        </div>
-        <HeroVisual />
-      </section>
+        </section>
 
-      <section className="statement" aria-label="Editorial mission">
-        <div className="shell statement-inner">
-          <p>Not another link page.</p>
-          <h2>
-            A structured record of the work, the context, and the momentum around the music.
-          </h2>
-        </div>
-      </section>
+        <section className="section shell" id="archive">
+          <div className="section-heading">
+            <p className="eyebrow">Archive architecture</p>
+            <h2>One destination. Four connected functions.</h2>
+            <p>
+              Future_Music connects artist research with original AI-assisted music, treating analysis
+              and creation as two sides of the same studio.
+            </p>
+          </div>
+          <div className="pillar-grid">
+            {pillars.map((pillar) => (
+              <article className="pillar-card" key={pillar.number}>
+                <span>{pillar.number}</span>
+                <h3>{pillar.title}</h3>
+                <p>{pillar.copy}</p>
+              </article>
+            ))}
+          </div>
+        </section>
 
-      <section className="section shell" id="archive">
-        <div className="section-heading">
-          <p className="eyebrow">Archive architecture</p>
-          <h2>One destination. Four connected functions.</h2>
-          <p>
-            Future_Music connects artist research with original AI-assisted music, treating analysis
-            and creation as two sides of the same studio.
-          </p>
-        </div>
-        <div className="pillar-grid">
-          {pillars.map((pillar) => (
-            <article className="pillar-card" key={pillar.number}>
-              <span>{pillar.number}</span>
-              <h3>{pillar.title}</h3>
-              <p>{pillar.copy}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+        <section className="section shell">
+          <div className="section-heading">
+            <p className="eyebrow">Explore</p>
+            <h2>Three zones. One editorial home.</h2>
+          </div>
+          <div className="home-sections">
+            {sections.map((section) => (
+              <Link
+                className="home-section-card"
+                href={section.href}
+                key={section.href}
+              >
+                <p className="eyebrow">{section.eyebrow}</p>
+                <h3>{section.title}</h3>
+                <p>{section.description}</p>
+                <span className="card-link">
+                  Enter section <span aria-hidden="true">↗</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
 
-      <section className="section shell">
-        <div className="section-heading">
-          <p className="eyebrow">Explore</p>
-          <h2>Three zones. One editorial home.</h2>
-        </div>
-        <div className="home-sections">
-          {sections.map((section) => (
-            <Link
-              className="home-section-card"
-              href={section.href}
-              key={section.href}
-            >
-              <p className="eyebrow">{section.eyebrow}</p>
-              <h3>{section.title}</h3>
-              <p>{section.description}</p>
-              <span className="card-link">
-                Enter section <span aria-hidden="true">↗</span>
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="section shell">
-        <div className="disclaimer-block">
-          <p>
-            <strong>Independence notice.</strong> Future_Music is an independent music research,
-            commentary, and creative-production platform. It is not an official representative of
-            Gwyn Dorado or any featured artist. All milestones are verified against original sources
-            before publication.
-          </p>
-        </div>
-      </section>
-
+        <section className="section shell">
+          <div className="disclaimer-block">
+            <p>
+              <strong>Independence notice.</strong> Future_Music is an independent music research,
+              commentary, and creative-production platform. It is not an official representative of
+              Gwyn Dorado or any featured artist. All milestones are verified against original sources
+              before publication.
+            </p>
+          </div>
+        </section>
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

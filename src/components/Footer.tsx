@@ -4,7 +4,7 @@ export function Footer() {
   return (
     <footer className="footer section statement">
       <div className="shell">
-        <div className="footer-content" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '2rem' }}>
+        <div className="footer-content" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '2rem' }}>
           
           <div className="footer-brand">
             <h2 style={{ fontFamily: 'Georgia, serif', color: 'var(--gold)', marginBottom: '1rem' }}>FUTURE_MUSIC</h2>
