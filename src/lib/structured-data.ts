@@ -64,3 +64,15 @@ export function musicRecordingJsonLd(name: string, artist: string, album: string
     url: url
   };
 }
+
+export function videoObjectJsonLd(name: string, description: string, uploadDate: string, embedUrl: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: name,
+    description: description,
+    uploadDate: uploadDate,
+    embedUrl: embedUrl,
+    publisher: organizationJsonLd()
+  };
+}
