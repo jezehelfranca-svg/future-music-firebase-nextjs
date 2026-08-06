@@ -1,62 +1,58 @@
 import { Metadata } from 'next';
 import { Breadcrumb } from '@/components/Breadcrumb';
+import { Footer } from '@/components/Footer';
+import { Header } from '@/components/Header';
 
 export const metadata: Metadata = {
   title: 'Contact Future_Music',
-  description: 'Get in touch with the Future_Music team.',
+  description: 'Get in touch with the Future_Music team for inquiries, research feedback, or correction submissions.',
 };
 
 export default function ContactPage() {
   return (
-    <main className="shell section">
-      <div className="page-header section-heading">
-        <span className="eyebrow">Get in touch</span>
-        <h1>Contact Us</h1>
-      </div>
+    <main>
+      <Header />
+      <div className="shell">
+        <div className="section">
+          <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
 
-      <Breadcrumb
-        items={[
-          { label: 'Home', href: '/' },
-          { label: 'Contact' }
-        ]}
-      />
-
-      <div className="prose">
-        <p>
-          Whether you have a question about our research, want to submit a correction, or are interested in collaborating on a creative project, we'd love to hear from you. Future_Music thrives on community interaction and shared passion for music analysis.
-        </p>
-
-        <blockquote className="disclaimer-block statement" style={{ padding: '2rem', margin: '2rem 0', color: 'var(--white)' }}>
-          <strong>Future_Music is an independent music research, commentary, and creative-production platform. It is not an official representative of Gwyn Dorado or any featured artist.</strong>
-        </blockquote>
-
-        <div className="contact-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', marginTop: '2rem' }}>
-          <div>
-            <h3>General Inquiries & Collaborations</h3>
-            <p>
-              For general questions, editorial feedback, or partnership opportunities, please email us at:<br />
-              <a href="mailto:futuremusic.archive@gmail.com" style={{ color: 'var(--coral)' }}>futuremusic.archive@gmail.com</a>
+          <div className="page-header">
+            <span className="eyebrow">Communication</span>
+            <h1>Contact Future_Music</h1>
+            <p className="hero-description">
+              Have a question, feedback on our research, or a correction submission? Connect with our editorial team.
             </p>
           </div>
 
-          <div>
-            <h3>Corrections</h3>
-            <p>
-              Noticed an error in one of our artist timelines or deep dives? Please send an email with the subject line "Correction: [Article Title]" along with a link to your source, and our editorial team will review it promptly.
-            </p>
+          <div className="contact-grid" style={{ marginTop: '2.5rem' }}>
+            <div className="contact-card">
+              <h3>Editorial & Research Inquiries</h3>
+              <p>For research feedback, episode suggestions, or detailed archival questions.</p>
+              <a href="mailto:futuremusic.archive@gmail.com">futuremusic.archive@gmail.com</a>
+            </div>
+
+            <div className="contact-card">
+              <h3>YouTube Channel</h3>
+              <p>Watch our deep-dive video essays and commentary series directly on YouTube.</p>
+              <a href="https://www.youtube.com/@dxtrmst_Future_Music" target="_blank" rel="noopener noreferrer">
+                Visit YouTube Channel ↗
+              </a>
+            </div>
+
+            <div className="contact-card">
+              <h3>Correction Submissions</h3>
+              <p>Help us maintain 100% data accuracy by submitting verified date or citation fixes.</p>
+              <a href="mailto:futuremusic.archive@gmail.com?subject=Correction%20Submission">Submit a Correction</a>
+            </div>
           </div>
 
-          <div>
-            <h3>Community & Socials</h3>
+          <div className="disclaimer-block">
             <p>
-              Join the conversation and stay updated on our latest deep dives and original productions.
+              <strong>Independence notice:</strong> Future_Music is an independent music research, commentary, and creative-production platform. It is not an official representative of Gwyn Dorado or any featured artist.
             </p>
-            <ul>
-              <li><strong>YouTube:</strong> <a href="https://youtube.com/@FutureMusicArchivePlaceholder" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--coral)' }}>Future_Music Channel</a></li>
-              <li><strong>Discord:</strong> <a href="https://discord.gg/placeholder" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--coral)' }}>Join our Community</a></li>
-            </ul>
           </div>
         </div>
+        <Footer />
       </div>
     </main>
   );

@@ -1,71 +1,57 @@
 import { Metadata } from 'next';
 import { Breadcrumb } from '@/components/Breadcrumb';
+import { Footer } from '@/components/Footer';
+import { Header } from '@/components/Header';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy',
-  description: 'Privacy policy for Future_Music.',
+  title: 'Privacy Policy — Future_Music',
+  description: 'Privacy Policy for Future_Music independent publication platform.',
 };
 
 export default function PrivacyPage() {
   return (
-    <main className="shell section">
-      <div className="page-header section-heading">
-        <span className="eyebrow">Legal</span>
-        <h1>Privacy Policy</h1>
-      </div>
+    <main>
+      <Header />
+      <div className="shell">
+        <div className="section">
+          <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]} />
 
-      <Breadcrumb
-        items={[
-          { label: 'Home', href: '/' },
-          { label: 'Privacy Policy' }
-        ]}
-      />
+          <div className="page-header">
+            <span className="eyebrow">Legal & Compliance</span>
+            <h1>Privacy Policy</h1>
+            <p className="hero-description">
+              How Future_Music respects reader privacy and handles analytical data. Last updated: August 2026.
+            </p>
+          </div>
 
-      <div className="prose">
-        <p><em>Last Updated: August 6, 2026</em></p>
+          <div className="prose" style={{ marginTop: '2.5rem' }}>
+            <h2>Overview</h2>
+            <p>
+              Future_Music operates as a static editorial publication. We respect visitor privacy and operate with minimal data collection principles.
+            </p>
 
-        <p>
-          At Future_Music, we value your privacy and are committed to protecting any personal information you may share with us while interacting with our platform. This Privacy Policy outlines our practices regarding the collection, use, and safeguarding of your data.
-        </p>
+            <h2>Information Collection</h2>
+            <p>
+              We do not require user accounts, passwords, or personal login information to access our research archives. Basic aggregate usage data (such as page views, country region, and referral sources) may be collected via Google Analytics to help us understand which topics resonate with our audience.
+            </p>
 
-        <blockquote className="disclaimer-block statement" style={{ padding: '2rem', margin: '2rem 0', color: 'var(--white)' }}>
-          <strong>Future_Music is an independent music research, commentary, and creative-production platform. It is not an official representative of Gwyn Dorado or any featured artist.</strong>
-        </blockquote>
+            <h2>Third-Party Services</h2>
+            <p>
+              Our website is hosted on Firebase Hosting (Google Cloud Platform) and includes embedded content from YouTube. These services may collect standard web logs or use cookies according to their respective privacy policies.
+            </p>
 
-        <h2>Information We Collect</h2>
-        <p>
-          Currently, Future_Music operates primarily as an informational and editorial platform. We do not require users to create personal accounts, and therefore, we do not collect personal identifiers such as names, addresses, or phone numbers for general browsing.
-        </p>
-        <p>
-          We may collect standard, non-personally identifiable analytics data when you visit our site. This includes information such as your browser type, device type, operating system, pages visited, and the time spent on our platform.
-        </p>
+            <h2>Cookies</h2>
+            <p>
+              Cookies used on this site are restricted to essential performance, caching, and standard web analytics. You can disable cookies at any time through your browser settings.
+            </p>
 
-        <h2>How Data is Used</h2>
-        <p>
-          The non-personally identifiable information we gather is used solely for the purpose of improving the Future_Music experience. By analyzing which deep dives and articles are most popular, we can tailor our future editorial and creative content to better serve our audience. We do not sell, rent, or lease this data to third parties.
-        </p>
-
-        <h2>Third-Party Services</h2>
-        <p>
-          Our website may utilize third-party services to help us operate and analyze our platform. These services include:
-        </p>
-        <ul>
-          <li><strong>Firebase:</strong> Used for our backend infrastructure and hosting.</li>
-          <li><strong>Google Analytics:</strong> Used to track website traffic and user engagement patterns.</li>
-        </ul>
-        <p>
-          These third-party providers have their own privacy policies addressing how they use such information.
-        </p>
-
-        <h2>Cookies</h2>
-        <p>
-          Future_Music may use "cookies" to enhance user experience. Cookies are small text files placed on your device to track usage patterns and preferences. You can choose to set your web browser to refuse cookies, or to alert you when cookies are being sent. If you do so, note that some parts of the site may not function optimally.
-        </p>
-
-        <h2>Contacting Us</h2>
-        <p>
-          If you have any questions about this Privacy Policy, the practices of this site, or your dealings with this site, please contact us at <a href="mailto:futuremusic.archive@gmail.com" style={{ color: 'var(--coral)' }}>futuremusic.archive@gmail.com</a>.
-        </p>
+            <h2>Contact</h2>
+            <p>
+              For privacy-related questions or data inquiries, please email <a href="mailto:futuremusic.archive@gmail.com">futuremusic.archive@gmail.com</a>.
+            </p>
+          </div>
+        </div>
+        <Footer />
       </div>
     </main>
   );
