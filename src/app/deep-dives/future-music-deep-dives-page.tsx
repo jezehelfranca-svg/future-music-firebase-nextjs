@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "Watch the Future_Music YouTube archive, including artist research, Gwyn Dorado deep dives, music commentary, and creative experiments.",
 };
 
-const channelHandle = "dxtrmst_Future_Music";
+const channelHandle = "dxtrmst_FutureMusic";
 const channelUrl = `https://www.youtube.com/@${channelHandle}`;
 
 export default function DeepDivesPage() {

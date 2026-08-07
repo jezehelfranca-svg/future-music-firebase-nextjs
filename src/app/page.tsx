@@ -52,7 +52,7 @@ const pillars = [
 
 export default function Home() {
   const youtubeUrl =
-    process.env.NEXT_PUBLIC_YOUTUBE_URL ?? "https://www.youtube.com/@dxtrmst_Future_Music";
+    process.env.NEXT_PUBLIC_YOUTUBE_URL ?? "https://www.youtube.com/@dxtrmst_FutureMusic";
 
   return (
     <main>

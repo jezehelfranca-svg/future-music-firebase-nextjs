@@ -20,7 +20,7 @@ export const site = {
   description: "Future_Music is an independent platform combining artist research, streaming analysis, deep-dive commentary, and AI-assisted original music production.",
   mission: "Future_Music connects artist research with original AI-assisted music, treating analysis and creation as two sides of the same studio.",
   disclaimer: "Future_Music is an independent music research, commentary, and creative-production platform. It is not an official representative of Gwyn Dorado or any featured artist.",
-  youtubeUrl: "https://www.youtube.com/@dxtrmst_Future_Music",
+  youtubeUrl: "https://www.youtube.com/@dxtrmst_FutureMusic",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://future-music.web.app",
 };
 

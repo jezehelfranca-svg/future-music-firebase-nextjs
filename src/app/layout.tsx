@@ -59,7 +59,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               description:
                 "Future_Music is an independent music research, commentary, and creative-production platform. It is not an official representative of Gwyn Dorado or any featured artist.",
               sameAs: [
-                "https://www.youtube.com/@dxtrmst_Future_Music",
+                "https://www.youtube.com/@dxtrmst_FutureMusic",
               ],
             }),
           }}

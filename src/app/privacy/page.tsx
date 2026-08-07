@@ -47,7 +47,7 @@ export default function PrivacyPage() {
 
             <h2>Contact</h2>
             <p>
-              For privacy-related questions or data inquiries, please email <a href="mailto:futuremusic.archive@gmail.com">futuremusic.archive@gmail.com</a>.
+              For privacy-related questions or data inquiries, please email <a href="mailto:dxtrmst2023@gmail.com">dxtrmst2023@gmail.com</a>.
             </p>
           </div>
         </div>
