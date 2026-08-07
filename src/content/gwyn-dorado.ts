@@ -1,7 +1,14 @@
-export type TimelineCategory = 
+export type TimelineCategory =
   | "Career milestone" | "TV appearance" | "Performance" | "Competition"
   | "Collaboration" | "OST" | "Interview" | "Award"
   | "Fan-community development" | "Future_Music analysis";
+
+/**
+ * `verified` requires a real primary-source URL in `source`.
+ * `pending` means the entry is editorially reviewed but not yet citable, and the
+ * page must label it as such instead of implying a verified citation exists.
+ */
+export type SourceStatus = "verified" | "pending";
 
 export type TimelineEvent = {
   id: string;
@@ -10,11 +17,15 @@ export type TimelineEvent = {
   category: TimelineCategory;
   summary: string;
   significance: string;
-  sourceUrl?: string;
-  sourceLabel?: string;
+  sourceStatus: SourceStatus;
+  /** Present only when a primary source has actually been located. */
+  source?: { label: string; url: string };
   relatedSong?: string;
   relatedEpisode?: string;
-  lastVerified?: string;
+  /** Date the entry was last reviewed by an editor, not a verification claim. */
+  lastReviewed?: string;
+  /** Announced but not yet occurred at the time of writing. */
+  scheduled?: boolean;
 };
 
 export type DiscographyEntry = {
@@ -25,6 +36,8 @@ export type DiscographyEntry = {
   drama?: string;
   platforms: string[];
   description: string;
+  /** Slug of the matching entry in `ostDossiers`, when a dossier exists. */
+  dossierSlug?: string;
 };
 
 export const profile = {
@@ -41,9 +54,8 @@ export const timeline: TimelineEvent[] = [
     category: "Career milestone",
     summary: "Gwyn begins her journey in the vibrant Philippine music scene, participating in local talent showcases and developing her foundational vocal style.",
     significance: "Established her core vocal identity and early stage presence before transitioning to an international platform.",
-    sourceUrl: "https://source.example/ph-early-days",
-    sourceLabel: "Local Talent Showcase Archive",
-    lastVerified: "2026-08-01"
+    sourceStatus: "pending",
+    lastReviewed: "2026-08-01"
   },
   {
     id: "first-competition",
@@ -52,7 +64,8 @@ export const timeline: TimelineEvent[] = [
     category: "Competition",
     summary: "Makes her first major appearance on a prominent Korean singing competition, earning praise for her emotional delivery.",
     significance: "Introduced her to the Korean public and marked her first significant cross-cultural industry step.",
-    lastVerified: "2026-08-02"
+    sourceStatus: "pending",
+    lastReviewed: "2026-08-02"
   },
   {
     id: "korea-chapter-begins",
@@ -61,7 +74,8 @@ export const timeline: TimelineEvent[] = [
     category: "Career milestone",
     summary: "Officially begins the 'Korea Chapter', involving intensive training and immersion in the local music production environment.",
     significance: "Demonstrated a long-term commitment to building a career in South Korea.",
-    lastVerified: "2026-08-01"
+    sourceStatus: "pending",
+    lastReviewed: "2026-08-01"
   },
   {
     id: "code-kunst-collab",
@@ -70,10 +84,9 @@ export const timeline: TimelineEvent[] = [
     category: "Collaboration",
     summary: "Collaborates with renowned producer CODE KUNST, exploring new R&B and hip-hop influenced textures.",
     significance: "A major critical milestone that expanded her stylistic range and industry credibility.",
-    sourceUrl: "https://source.example/code-kunst-interview",
-    sourceLabel: "Producer Interview",
+    sourceStatus: "pending",
     relatedSong: "Purple Love",
-    lastVerified: "2026-08-05"
+    lastReviewed: "2026-08-05"
   },
   {
     id: "purple-love-release",
@@ -82,8 +95,9 @@ export const timeline: TimelineEvent[] = [
     category: "Performance",
     summary: "The official release of the collaborative track 'Purple Love', accompanied by live promotional performances.",
     significance: "Solidified the success of the CoDo dynamic and charted significantly across multiple streaming platforms.",
+    sourceStatus: "pending",
     relatedSong: "Purple Love",
-    lastVerified: "2026-08-05"
+    lastReviewed: "2026-08-05"
   },
   {
     id: "fan-community-launch",
@@ -92,7 +106,8 @@ export const timeline: TimelineEvent[] = [
     category: "Fan-community development",
     summary: "The launch of a dedicated platform to connect her growing fanbases in the Philippines, Korea, and internationally.",
     significance: "A critical step in consolidating her audience and fostering direct engagement.",
-    lastVerified: "2026-08-01"
+    sourceStatus: "pending",
+    lastReviewed: "2026-08-01"
   },
   {
     id: "fm-analysis-codo",
@@ -101,8 +116,9 @@ export const timeline: TimelineEvent[] = [
     category: "Future_Music analysis",
     summary: "Future_Music publishes a deep-dive episode examining the production synergy between Gwyn Dorado and CODE KUNST.",
     significance: "Provided academic and industry-focused commentary on her collaborative approach.",
-    relatedEpisode: "deep-dive-codo-dynamic",
-    lastVerified: "2026-08-01"
+    sourceStatus: "pending",
+    relatedEpisode: "codo-dynamic-purple-love",
+    lastReviewed: "2026-08-01"
   },
   {
     id: "light-of-love-ost",
@@ -111,8 +127,9 @@ export const timeline: TimelineEvent[] = [
     category: "OST",
     summary: "Releases 'Light of Love' for a major primetime drama, marking a significant entry into the lucrative OST market.",
     significance: "Achieved mainstream recognition and consistent charting throughout the drama's broadcast.",
+    sourceStatus: "pending",
     relatedSong: "Light of Love",
-    lastVerified: "2026-08-01"
+    lastReviewed: "2026-08-01"
   },
   {
     id: "streaming-milestone-1m",
@@ -121,7 +138,8 @@ export const timeline: TimelineEvent[] = [
     category: "Career milestone",
     summary: "Surpasses 1 million monthly listeners on major streaming platforms, driven by OST success.",
     significance: "A quantifiable metric of her growing international reach.",
-    lastVerified: "2026-08-01"
+    sourceStatus: "pending",
+    lastReviewed: "2026-08-01"
   },
   {
     id: "losing-my-heart-ost",
@@ -130,8 +148,9 @@ export const timeline: TimelineEvent[] = [
     category: "OST",
     summary: "Follows up with 'Losing My Heart', a more melancholic and complex ballad for a critically acclaimed series.",
     significance: "Demonstrated versatility within the OST format, tackling mature themes and complex vocal arrangements.",
+    sourceStatus: "pending",
     relatedSong: "Losing My Heart",
-    lastVerified: "2026-08-06"
+    lastReviewed: "2026-08-06"
   },
   {
     id: "fm-analysis-ost",
@@ -140,8 +159,9 @@ export const timeline: TimelineEvent[] = [
     category: "Future_Music analysis",
     summary: "Future_Music releases a comprehensive breakdown of her 2026 OST strategy and streaming performance.",
     significance: "Highlights the strategic shift in her career trajectory towards consistent narrative-driven releases.",
-    relatedEpisode: "deep-dive-ost-era",
-    lastVerified: "2026-08-06"
+    sourceStatus: "pending",
+    relatedEpisode: "deconstructing-losing-my-heart",
+    lastReviewed: "2026-08-06"
   },
   {
     id: "tv-appearance-variety",
@@ -150,9 +170,9 @@ export const timeline: TimelineEvent[] = [
     category: "TV appearance",
     summary: "Scheduled guest appearance to perform recent OST tracks live on a popular network variety show.",
     significance: "Maintains public visibility and showcases live vocal prowess outside of the recording studio.",
-    sourceUrl: "https://source.example/variety-announcement",
-    sourceLabel: "Network Press Release",
-    lastVerified: "2026-08-01"
+    sourceStatus: "pending",
+    scheduled: true,
+    lastReviewed: "2026-08-01"
   }
 ];
 
@@ -171,7 +191,8 @@ export const discography: DiscographyEntry[] = [
     releaseDate: "2026-02-10",
     drama: "Spring Days Return",
     platforms: ["Spotify", "Apple Music", "YouTube Music", "Genie"],
-    description: "An uplifting, orchestral pop ballad serving as the main theme for a popular romantic drama."
+    description: "An uplifting, orchestral pop ballad serving as the main theme for a popular romantic drama.",
+    dossierSlug: "light-of-love"
   },
   {
     title: "Losing My Heart",
@@ -180,7 +201,8 @@ export const discography: DiscographyEntry[] = [
     releaseDate: "2026-07-22",
     drama: "Shadows of the City",
     platforms: ["Spotify", "Apple Music", "Melon", "Bugs"],
-    description: "A hauntingly beautiful, piano-driven track exploring themes of loss and resilience."
+    description: "A hauntingly beautiful, piano-driven track exploring themes of loss and resilience.",
+    dossierSlug: "losing-my-heart"
   },
   {
     title: "Echoes (Cover)",

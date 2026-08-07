@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { Breadcrumb } from '@/components/Breadcrumb';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
+import { site } from '@/content/site';
 
 export const metadata: Metadata = {
   title: 'Contact Future_Music',
@@ -28,13 +29,13 @@ export default function ContactPage() {
             <div className="contact-card">
               <h3>Editorial & Research Inquiries</h3>
               <p>For research feedback, episode suggestions, or detailed archival questions.</p>
-              <a href="mailto:dxtrmst2023@gmail.com">dxtrmst2023@gmail.com</a>
+              <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
             </div>
 
             <div className="contact-card">
               <h3>YouTube Channel</h3>
               <p>Watch our deep-dive video essays and commentary series directly on YouTube.</p>
-              <a href="https://www.youtube.com/@dxtrmst_FutureMusic" target="_blank" rel="noopener noreferrer">
+              <a href={site.youtubeUrl} target="_blank" rel="noopener noreferrer">
                 Visit YouTube Channel ↗
               </a>
             </div>
@@ -42,13 +43,13 @@ export default function ContactPage() {
             <div className="contact-card">
               <h3>Correction Submissions</h3>
               <p>Help us maintain 100% data accuracy by submitting verified date or citation fixes.</p>
-              <a href="mailto:dxtrmst2023@gmail.com?subject=Correction%20Submission">Submit a Correction</a>
+              <a href={`mailto:${site.contactEmail}?subject=Correction%20Submission`}>Submit a Correction</a>
             </div>
           </div>
 
           <div className="disclaimer-block">
             <p>
-              <strong>Independence notice:</strong> Future_Music is an independent music research, commentary, and creative-production platform. It is not an official representative of Gwyn Dorado or any featured artist.
+              <strong>Independence notice:</strong> {site.disclaimer}
             </p>
           </div>
         </div>

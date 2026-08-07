@@ -1,26 +1,38 @@
 import { getApp, getApps, initializeApp, type FirebaseApp } from "firebase/app";
 import { getFirestore, type Firestore } from "firebase/firestore";
+import { firebaseConfig, isFirebaseConfigured } from "./config";
 
-const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
-};
-
-export const isFirebaseConfigured = Boolean(
-  firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId,
-);
+export { isFirebaseConfigured };
 
 let app: FirebaseApp | null = null;
 let db: Firestore | null = null;
 
-if (isFirebaseConfigured) {
-  app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-  db = getFirestore(app);
+/**
+ * Initializes the browser Firebase app on first use and returns the Firestore
+ * handle, or `null` when the public configuration is absent (local content mode).
+ *
+ * Initialization is lazy so that importing this module is what pulls in the
+ * Firestore SDK — pages that never query Firestore do not pay for it.
+ */
+export function getFirebaseDb(): Firestore | null {
+  if (!isFirebaseConfigured) return null;
+
+  if (!app) {
+    app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+  }
+  if (!db) {
+    db = getFirestore(app);
+  }
+
+  return db;
 }
 
-export { app, db };
+export function getFirebaseApp(): FirebaseApp | null {
+  if (!isFirebaseConfigured) return null;
+
+  if (!app) {
+    app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+  }
+
+  return app;
+}

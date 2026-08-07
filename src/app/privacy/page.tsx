@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { Breadcrumb } from '@/components/Breadcrumb';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
+import { site } from '@/content/site';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy — Future_Music',
@@ -27,27 +28,27 @@ export default function PrivacyPage() {
           <div className="prose" style={{ marginTop: '2.5rem' }}>
             <h2>Overview</h2>
             <p>
-              Future_Music operates as a static editorial publication. We respect visitor privacy and operate with minimal data collection principles.
+              Future_Music is a statically generated editorial publication. Every page is pre-rendered HTML: there is no account system, no login, no contact form, and no server-side processing of visitor data.
             </p>
 
             <h2>Information Collection</h2>
             <p>
-              We do not require user accounts, passwords, or personal login information to access our research archives. Basic aggregate usage data (such as page views, country region, and referral sources) may be collected via Google Analytics to help us understand which topics resonate with our audience.
+              This site does not run an analytics product, does not set cookies of its own, and does not use local storage or any other client-side tracker. We do not collect names, email addresses, or behavioural profiles from visitors. If analytics are ever added, this page will be updated before they go live.
             </p>
 
             <h2>Third-Party Services</h2>
             <p>
-              Our website is hosted on Firebase Hosting (Google Cloud Platform) and includes embedded content from YouTube. These services may collect standard web logs or use cookies according to their respective privacy policies.
+              The site is served from Firebase Hosting (Google Cloud Platform), which keeps standard server request logs, including IP addresses, as part of delivering the site. Web fonts are requested from Google Fonts. Outbound links to YouTube, streaming platforms, and source material are ordinary links: those services apply their own privacy policies once you follow a link to them.
             </p>
 
             <h2>Cookies</h2>
             <p>
-              Cookies used on this site are restricted to essential performance, caching, and standard web analytics. You can disable cookies at any time through your browser settings.
+              Future_Music sets no cookies. Third-party services you navigate to from here may set their own; that behaviour is governed by their policies, not this one.
             </p>
 
             <h2>Contact</h2>
             <p>
-              For privacy-related questions or data inquiries, please email <a href="mailto:dxtrmst2023@gmail.com">dxtrmst2023@gmail.com</a>.
+              For privacy-related questions or data inquiries, please email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
             </p>
           </div>
         </div>

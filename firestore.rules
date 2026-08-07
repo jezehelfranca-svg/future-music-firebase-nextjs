@@ -1,19 +1,31 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Public editorial content. Publish writes through a trusted admin workflow.
+
+    // Public editorial content.
+    //
+    // Reads are limited to documents explicitly marked `published: true`, so
+    // drafts, embargoed milestones, and unverified entries stay private. List
+    // queries must therefore filter on the same field, e.g.
+    //   query(collection(db, 'timeline'), where('published', '==', true))
+    // Writes go through a trusted admin workflow (Console, server, or an
+    // authenticated admin app), never the public client.
+    function isPublished() {
+      return resource.data.published == true;
+    }
+
     match /timeline/{document} {
-      allow read: if true;
+      allow read: if isPublished();
       allow write: if false;
     }
 
     match /releases/{document} {
-      allow read: if true;
+      allow read: if isPublished();
       allow write: if false;
     }
 
     match /episodes/{document} {
-      allow read: if true;
+      allow read: if isPublished();
       allow write: if false;
     }
 

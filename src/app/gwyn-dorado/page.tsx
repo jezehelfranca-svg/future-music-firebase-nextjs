@@ -4,24 +4,25 @@ import { Breadcrumb } from '@/components/Breadcrumb';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { profile } from '@/content/gwyn-dorado';
+import { ostDossiers } from '@/content/ost-dossiers';
+import { site } from '@/content/site';
+import { jsonLdScript, personJsonLd } from '@/lib/structured-data';
 
 export const metadata: Metadata = {
   title: 'Gwyn Dorado Archive — Future_Music Artist Research',
   description: 'Chronological timeline, discography index, OST dossiers, and deep-dive analysis of Gwyn Dorado\'s music journey.',
 };
 
-export default function GwynDoradoArchive() {
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Gwyn Dorado",
-    "description": "Filipino-Korean singer-songwriter and OST vocalist.",
-    "url": "https://future-music.web.app/gwyn-dorado"
-  };
+const structuredData = personJsonLd({
+  name: 'Gwyn Dorado',
+  description: 'Filipino-Korean singer-songwriter and OST vocalist.',
+  path: '/gwyn-dorado',
+});
 
-  const renderText = (text: any) => {
+export default function GwynDoradoArchive() {
+  const renderText = (text: string | string[]) => {
     if (Array.isArray(text)) {
-      return text.map((p, i) => <p key={i}>{p}</p>);
+      return text.map((paragraph, index) => <p key={index}>{paragraph}</p>);
     }
     return <p>{text}</p>;
   };
@@ -63,18 +64,21 @@ export default function GwynDoradoArchive() {
               <p>Discography index with credits, streaming platforms, and dossier links.</p>
               <span className="card-link">View Releases ↗</span>
             </Link>
-            <Link href="/gwyn-dorado/light-of-love" className="archive-card">
-              <span className="eyebrow">OST Dossier</span>
-              <h3>Light of Love</h3>
-              <p>Complete dossier on performance context, drama synergy, and chart metrics.</p>
-              <span className="card-link">Read Dossier ↗</span>
-            </Link>
-            <Link href="/gwyn-dorado/losing-my-heart" className="archive-card">
-              <span className="eyebrow">OST Dossier</span>
-              <h3>Losing My Heart</h3>
-              <p>Analysis of ballad vocal restraint, minimal instrumentation, and reception.</p>
-              <span className="card-link">Read Dossier ↗</span>
-            </Link>
+            {ostDossiers.map((dossier) => (
+              <Link
+                key={dossier.slug}
+                href={`/gwyn-dorado/${dossier.slug}`}
+                className="archive-card"
+              >
+                <span className="eyebrow">OST Dossier</span>
+                <h3>{dossier.title}</h3>
+                <p>
+                  Performance context, drama synergy, chart observations, and reception for the{' '}
+                  <em>{dossier.drama}</em> soundtrack.
+                </p>
+                <span className="card-link">Read Dossier ↗</span>
+              </Link>
+            ))}
             <Link href="/gwyn-dorado/deep-dives" className="archive-card">
               <span className="eyebrow">Commentary</span>
               <h3>Deep-Dive Guide</h3>
@@ -101,12 +105,12 @@ export default function GwynDoradoArchive() {
 
           <div className="disclaimer-block" style={{ marginTop: '3rem' }}>
             <p>
-              <strong>Independence notice:</strong> Future_Music is an independent music research, commentary, and creative-production platform. It is not an official representative of Gwyn Dorado or any featured artist.
+              <strong>Independence notice:</strong> {site.disclaimer}
             </p>
           </div>
         </div>
         <Footer />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(structuredData) }} />
       </div>
     </main>
   );

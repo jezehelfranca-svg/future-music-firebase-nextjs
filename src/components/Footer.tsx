@@ -1,37 +1,42 @@
 import Link from 'next/link';
+import { FirebaseBadge } from '@/components/FirebaseBadge';
+import { site } from '@/content/site';
+
+const footerLinks = [
+  { href: '/gwyn-dorado', label: 'Gwyn Dorado' },
+  { href: '/deep-dives', label: 'Deep Dives' },
+  { href: '/originals', label: 'Originals' },
+  { href: '/about', label: 'About' },
+  { href: '/sources', label: 'Sources' },
+  { href: '/contact', label: 'Contact' },
+  { href: '/privacy', label: 'Privacy' },
+];
 
 export function Footer() {
   return (
-    <footer className="footer section statement">
+    <footer className="footer">
       <div className="shell">
-        <div className="footer-content" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '2rem' }}>
-          
+        <div className="footer-content">
           <div className="footer-brand">
-            <h2 style={{ fontFamily: 'Georgia, serif', color: 'var(--gold)', marginBottom: '1rem' }}>FUTURE_MUSIC</h2>
-            <p style={{ color: 'var(--paper)' }}>An independent music research, commentary, and creative-production platform.</p>
+            <h2>{site.name}</h2>
+            <p>An independent music research, commentary, and creative-production platform.</p>
+            <FirebaseBadge />
           </div>
 
-          <div className="footer-links">
-            <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              <Link href="/about" style={{ color: 'var(--white)' }}>About</Link>
-              <Link href="/sources" style={{ color: 'var(--white)' }}>Sources</Link>
-              <Link href="/contact" style={{ color: 'var(--white)' }}>Contact</Link>
-              <Link href="/privacy" style={{ color: 'var(--white)' }}>Privacy</Link>
-              <Link href="/gwyn-dorado" style={{ color: 'var(--white)' }}>Gwyn Dorado</Link>
-              <Link href="/deep-dives" style={{ color: 'var(--white)' }}>Deep Dives</Link>
-              <Link href="/originals" style={{ color: 'var(--white)' }}>Originals</Link>
-            </nav>
-          </div>
+          <nav className="footer-links" aria-label="Footer navigation">
+            {footerLinks.map((link) => (
+              <Link key={link.href} href={link.href}>
+                {link.label}
+              </Link>
+            ))}
+          </nav>
 
           <div className="footer-disclaimer">
-            <blockquote className="disclaimer-block" style={{ color: 'var(--paper)', fontSize: '0.9rem', borderLeft: '3px solid var(--coral)', paddingLeft: '1rem' }}>
-              Future_Music is an independent music research, commentary, and creative-production platform.
-              It is not an official representative of Gwyn Dorado or any featured artist.
-            </blockquote>
+            <p>{site.disclaimer}</p>
           </div>
-
         </div>
-        <div className="footer-bottom" style={{ marginTop: '3rem', paddingTop: '1.5rem', borderTop: '1px solid var(--green)', color: 'var(--paper)', fontSize: '0.875rem', textAlign: 'center' }}>
+
+        <div className="footer-bottom">
           <p>&copy; 2026 Future_Music. All rights reserved.</p>
         </div>
       </div>
