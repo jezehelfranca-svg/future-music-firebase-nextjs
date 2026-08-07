@@ -1,0 +1,8 @@
+{
+  "name": "Future_Music",
+  "description": "Independent music research, commentary, and creative-production platform covering artist timelines, streaming analysis, deep-dive commentary, and AI-assisted original music.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
