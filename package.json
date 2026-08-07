@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "tsc --noEmit",
     "deploy:firebase": "npx firebase-tools deploy --only hosting",
-    "deploy": "deploy.bat"
+    "deploy": "Future_Music.bat"
   },
   "dependencies": {
     "firebase": "12.16.0",
