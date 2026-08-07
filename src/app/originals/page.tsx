@@ -3,6 +3,7 @@ import { Breadcrumb } from '@/components/Breadcrumb';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { originalReleases } from '@/content/originals';
+import { site } from '@/content/site';
 
 export const metadata: Metadata = {
   title: 'Future_Music Originals — AI Music & Creative Production',
@@ -25,31 +26,51 @@ export default function OriginalsPage() {
             </p>
           </div>
 
-          <div className="disclaimer-block" style={{ marginTop: '2rem', borderColor: 'rgba(112, 0, 255, 0.4)', background: 'rgba(112, 0, 255, 0.05)' }}>
+          <div className="disclaimer-block notice-production">
             <p>
-              <strong>Creative Production Notice:</strong> All releases under Future_Music Originals are AI-assisted music productions, created using generative audio technology (Suno/Udio) combined with human composition, stem separation, and audio engineering. They are strictly separated from our artist research archives.
+              <strong>Creative production notice:</strong> All releases under Future_Music Originals
+              are AI-assisted music productions, created using generative audio technology combined
+              with human composition, stem separation, and audio engineering. They are strictly
+              separated from our artist research archives.
             </p>
           </div>
 
           <div className="originals-grid" style={{ marginTop: '2.5rem' }}>
-            {originalReleases.map((item: any, index: number) => (
-              <article key={item.slug || index} className="original-card">
+            {originalReleases.map((item) => (
+              <article key={item.slug} className="original-card">
                 <div className="eyebrow">{item.type}</div>
                 <h3>{item.title}</h3>
                 <div className="genre-label">{item.genre}</div>
                 <p>{item.description}</p>
-                <div style={{ marginTop: '1rem', opacity: 0.8, fontSize: '0.88rem' }}>
-                  <strong>Creative Concept:</strong> {item.concept}
-                </div>
-                {item.productionTools && item.productionTools.length > 0 && (
-                  <div className="topics" style={{ marginTop: '1.2rem', display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
-                    {item.productionTools.map((tool: string, i: number) => (
-                      <span key={i} className="pill" style={{ borderColor: 'rgba(255, 255, 255, 0.2)', color: 'var(--gold)' }}>
+                <p className="original-concept">
+                  <strong>Creative concept:</strong> {item.concept}
+                </p>
+
+                {item.productionTools.length > 0 && (
+                  <div className="episode-topics">
+                    {item.productionTools.map((tool) => (
+                      <span key={tool} className="pill pill-inverse">
                         {tool}
                       </span>
                     ))}
                   </div>
                 )}
+
+                {item.streamingLinks.length > 0 && (
+                  <div className="original-links">
+                    {item.streamingLinks.map((link) => (
+                      <a
+                        key={link.platform}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {link.platform} ↗
+                      </a>
+                    ))}
+                  </div>
+                )}
+
                 <div className="release-date-label">Released: {item.releaseDate}</div>
               </article>
             ))}
@@ -57,7 +78,7 @@ export default function OriginalsPage() {
 
           <div className="disclaimer-block" style={{ marginTop: '3rem' }}>
             <p>
-              <strong>Independence notice:</strong> Future_Music is an independent music research, commentary, and creative-production platform. It is not an official representative of Gwyn Dorado or any featured artist.
+              <strong>Independence notice:</strong> {site.disclaimer}
             </p>
           </div>
         </div>

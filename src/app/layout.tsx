@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { site } from "@/content/site";
+import { jsonLdScript, organizationJsonLd } from "@/lib/structured-data";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://future-music.web.app";
+const siteUrl = site.siteUrl;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -50,19 +52,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "Future_Music",
-              url: siteUrl,
-              description:
-                "Future_Music is an independent music research, commentary, and creative-production platform. It is not an official representative of Gwyn Dorado or any featured artist.",
-              sameAs: [
-                "https://www.youtube.com/@dxtrmst_FutureMusic",
-              ],
-            }),
-          }}
+          dangerouslySetInnerHTML={{ __html: jsonLdScript(organizationJsonLd()) }}
         />
       </head>
       <body>{children}</body>

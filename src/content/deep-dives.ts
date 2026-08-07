@@ -1,3 +1,5 @@
+import { DEFAULT_YOUTUBE_URL } from "@/content/site";
+
 export type DeepDiveCategory =
   | "OST Analysis"
   | "Career Arc & Milestones"
@@ -10,8 +12,12 @@ export type DeepDiveEpisode = {
   title: string;
   date: string;
   duration: string;
-  youtubeUrl: string;
-  youtubeId: string;
+  /**
+   * The 11-character YouTube video ID. Omitted until the published video ID is
+   * confirmed — a guessed ID renders a "Watch Episode" button that lands on a
+   * YouTube error page, so the UI falls back to the channel instead.
+   */
+  youtubeId?: string;
   summary: string;
   category: DeepDiveCategory;
   categorySlug: string;
@@ -56,8 +62,6 @@ export const deepDives: DeepDiveEpisode[] = [
     title: "Tracing the Vocal Evolution: From Competitions to Studio Releases",
     date: "2025-06-10",
     duration: "18:45",
-    youtubeUrl: "https://www.youtube.com/watch?v=gwyn_vocal_eval_01",
-    youtubeId: "gwyn_vocal_eval_01",
     summary: "An analytical look at how Gwyn Dorado's vocal technique has adapted from the high-pressure environment of singing competitions to the nuanced, intimate requirements of studio recording.",
     category: "Career Arc & Milestones",
     categorySlug: "career-arc",
@@ -74,8 +78,6 @@ export const deepDives: DeepDiveEpisode[] = [
     title: "The CoDo Dynamic: Synergy in 'Purple Love'",
     date: "2025-08-22",
     duration: "24:10",
-    youtubeUrl: "https://www.youtube.com/watch?v=codo_purple_love_02",
-    youtubeId: "codo_purple_love_02",
     summary: "Breaking down the collaborative process between Gwyn Dorado and producer CODE KUNST, examining how R&B textures, drum programming, and studio trust created 'Purple Love'. Detailed production breakdown of CODE KUNST's signature sparse beat arrangements and how Gwyn's vocal layering fills the mid-range frequency spectrum.",
     category: "CODE KUNST & Collaborations",
     categorySlug: "collaborations",
@@ -93,8 +95,6 @@ export const deepDives: DeepDiveEpisode[] = [
     title: "Building Bridges: The Cross-Cultural Fandom Architecture",
     date: "2025-11-05",
     duration: "21:30",
-    youtubeUrl: "https://www.youtube.com/watch?v=cross_cultural_fan_03",
-    youtubeId: "cross_cultural_fan_03",
     summary: "Research into how crossover artists navigate dual markets. We analyze fan community dynamics across the Philippines and South Korea, tracking translation networks and organic engagement.",
     category: "Career Arc & Milestones",
     categorySlug: "career-arc",
@@ -111,8 +111,6 @@ export const deepDives: DeepDiveEpisode[] = [
     title: "The OST Strategy: Narrative Integration in 'Light of Love'",
     date: "2026-03-20",
     duration: "26:15",
-    youtubeUrl: "https://www.youtube.com/watch?v=light_of_love_ost_04",
-    youtubeId: "light_of_love_ost_04",
     summary: "A comprehensive analysis of Gwyn Dorado's entry into the K-Drama Soundtrack landscape with 'Light of Love', discussing how dramatic scene placement drives song longevity.",
     category: "OST Analysis",
     categorySlug: "ost-analysis",
@@ -129,8 +127,6 @@ export const deepDives: DeepDiveEpisode[] = [
     title: "Numbers Talk: Decoding Algorithmic Streaming Milestones",
     date: "2026-05-15",
     duration: "29:50",
-    youtubeUrl: "https://www.youtube.com/watch?v=streaming_algo_data_05",
-    youtubeId: "streaming_algo_data_05",
     summary: "A data-driven dive into Spotify Discover Weekly algorithmic triggers, Circle Chart physical/digital weighting, and YouTube View velocity that fueled recent milestones.",
     category: "Streaming & Chart Data",
     categorySlug: "streaming-data",
@@ -147,8 +143,6 @@ export const deepDives: DeepDiveEpisode[] = [
     title: "The Power of Restraint: Deconstructing 'Losing My Heart'",
     date: "2026-08-05",
     duration: "22:40",
-    youtubeUrl: "https://www.youtube.com/watch?v=losing_my_heart_06",
-    youtubeId: "losing_my_heart_06",
     summary: "Contrasting the sweeping grand orchestration of 'Light of Love' with the stark, piano-led minimalism and vocal vulnerability of 'Losing My Heart'.",
     category: "OST Analysis",
     categorySlug: "ost-analysis",
@@ -165,8 +159,6 @@ export const deepDives: DeepDiveEpisode[] = [
     title: "Navigating Korean Broadcast Media: Competitions & Variety Shows",
     date: "2026-08-05",
     duration: "25:15",
-    youtubeUrl: "https://www.youtube.com/watch?v=kr_broadcast_media_07",
-    youtubeId: "kr_broadcast_media_07",
     summary: "An in-depth study on how international talent adapts to Korean television production standards, camera choreography, and live sound mixing constraints.",
     category: "Career Arc & Milestones",
     categorySlug: "career-arc",
@@ -183,8 +175,6 @@ export const deepDives: DeepDiveEpisode[] = [
     title: "Future_Music Originals: AI-Assisted Genre Fusion Lab Workflow",
     date: "2026-08-06",
     duration: "31:20",
-    youtubeUrl: "https://www.youtube.com/watch?v=ai_genre_fusion_lab_08",
-    youtubeId: "ai_genre_fusion_lab_08",
     summary: "A transparent walkthrough of Future_Music's creative production arm, demonstrating how AI music generation tools (Suno/Udio) are combined with stem engineering and human arranging.",
     category: "AI Music & Production Lab",
     categorySlug: "ai-production",
@@ -197,3 +187,34 @@ export const deepDives: DeepDiveEpisode[] = [
     chapterNumber: 8
   }
 ];
+
+/**
+ * Where the "Watch" affordance for an episode should point.
+ *
+ * Falls back to the Future_Music channel when the episode's YouTube ID has not
+ * been confirmed, so the link is always valid and never promises a specific
+ * video that does not resolve.
+ */
+export function deepDiveWatchLink(episode: DeepDiveEpisode): {
+  href: string;
+  label: string;
+  isDirect: boolean;
+} {
+  if (episode.youtubeId) {
+    return {
+      href: `https://www.youtube.com/watch?v=${episode.youtubeId}`,
+      label: "Watch Episode",
+      isDirect: true,
+    };
+  }
+
+  return {
+    href: `${DEFAULT_YOUTUBE_URL}/videos`,
+    label: "Find on the channel",
+    isDirect: false,
+  };
+}
+
+export function findDeepDive(id: string): DeepDiveEpisode | undefined {
+  return deepDives.find((episode) => episode.id === id);
+}

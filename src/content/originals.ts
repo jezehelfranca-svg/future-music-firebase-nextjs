@@ -7,6 +7,7 @@ export type OriginalRelease = {
   genre: string;
   description: string;
   productionTools: string[];
+  /** Only confirmed, resolvable release links belong here. */
   streamingLinks: { platform: string; url: string }[];
   relatedProject?: string;
 };
@@ -35,9 +36,7 @@ export const originalReleases: OriginalRelease[] = [
     genre: "Synthwave / Cinematic",
     description: "An ongoing experimental series utilizing AI stem separation to isolate vintage synthesizer textures, which are then recombined with modern, aggressive drum programming. This release focuses on world-building through sound.",
     productionTools: ["Logic Pro", "Spleeter", "Vintage Synth Emulators"],
-    streamingLinks: [
-      { platform: "YouTube", url: "https://youtube.com/watch?v=PLACEHOLDER_NEON" }
-    ],
+    streamingLinks: [],
     relatedProject: "Fictional Band: The Grid Runners"
   },
   {
@@ -49,8 +48,6 @@ export const originalReleases: OriginalRelease[] = [
     genre: "Generative Ambient",
     description: "A single released as a proof-of-concept for a larger interactive installation. The track never truly loops; instead, it constantly evolves within a predefined set of harmonic rules driven by an AI model trained on traditional lullabies.",
     productionTools: ["Max/MSP", "TensorFlow", "Granular Synthesis"],
-    streamingLinks: [
-      { platform: "Spotify", url: "https://open.spotify.com/track/PLACEHOLDER_LATENT" }
-    ]
+    streamingLinks: []
   }
 ];

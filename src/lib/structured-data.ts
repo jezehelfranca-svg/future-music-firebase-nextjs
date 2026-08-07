@@ -1,30 +1,45 @@
-import { site } from "@/content/site";
+import { absoluteUrl, site } from "@/content/site";
 
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: site.name,
-    url: site.siteUrl,
-    logo: `${site.siteUrl}/logo.png`,
-    description: site.description,
-    sameAs: [site.youtubeUrl]
+    name: "Future_Music",
+    url: absoluteUrl("/"),
+    description: site.disclaimer,
+    sameAs: [site.youtubeUrl],
   };
 }
 
-export function articleJsonLd(title: string, description: string, datePublished: string, url: string) {
+/** Publisher reference without the nested `@context`, for embedding in other nodes. */
+function publisherNode() {
+  return {
+    "@type": "Organization",
+    name: "Future_Music",
+    url: absoluteUrl("/"),
+  };
+}
+
+export function articleJsonLd(options: {
+  headline: string;
+  description: string;
+  path: string;
+  datePublished?: string;
+  dateModified?: string;
+}) {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: title,
-    description: description,
-    datePublished: datePublished,
-    url: url,
-    publisher: organizationJsonLd()
+    headline: options.headline,
+    description: options.description,
+    url: absoluteUrl(options.path),
+    ...(options.datePublished ? { datePublished: options.datePublished } : {}),
+    ...(options.dateModified ? { dateModified: options.dateModified } : {}),
+    publisher: publisherNode(),
   };
 }
 
-export function breadcrumbJsonLd(items: { name: string; url: string }[]) {
+export function breadcrumbJsonLd(items: { name: string; path?: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -32,47 +47,62 @@ export function breadcrumbJsonLd(items: { name: string; url: string }[]) {
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: item.url
-    }))
+      ...(item.path ? { item: absoluteUrl(item.path) } : {}),
+    })),
   };
 }
 
-export function personJsonLd(name: string, description: string, url: string) {
+export function personJsonLd(options: { name: string; description: string; path: string }) {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: name,
-    description: description,
-    url: url
+    name: options.name,
+    description: options.description,
+    url: absoluteUrl(options.path),
   };
 }
 
-export function musicRecordingJsonLd(name: string, artist: string, album: string, datePublished: string, url: string) {
+export function musicRecordingJsonLd(options: {
+  name: string;
+  artist: string;
+  inAlbum?: string;
+  datePublished: string;
+  path: string;
+}) {
   return {
     "@context": "https://schema.org",
     "@type": "MusicRecording",
-    name: name,
+    name: options.name,
     byArtist: {
       "@type": "MusicGroup",
-      name: artist
+      name: options.artist,
     },
-    inAlbum: {
-      "@type": "MusicAlbum",
-      name: album
-    },
-    datePublished: datePublished,
-    url: url
+    ...(options.inAlbum
+      ? { inAlbum: { "@type": "MusicAlbum", name: options.inAlbum } }
+      : {}),
+    datePublished: options.datePublished,
+    url: absoluteUrl(options.path),
   };
 }
 
-export function videoObjectJsonLd(name: string, description: string, uploadDate: string, embedUrl: string) {
+export function videoObjectJsonLd(options: {
+  name: string;
+  description: string;
+  uploadDate: string;
+  url: string;
+}) {
   return {
     "@context": "https://schema.org",
     "@type": "VideoObject",
-    name: name,
-    description: description,
-    uploadDate: uploadDate,
-    embedUrl: embedUrl,
-    publisher: organizationJsonLd()
+    name: options.name,
+    description: options.description,
+    uploadDate: options.uploadDate,
+    url: options.url,
+    publisher: publisherNode(),
   };
+}
+
+/** Serializes JSON-LD for `dangerouslySetInnerHTML`, escaping `<` so it cannot close the script tag. */
+export function jsonLdScript(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
 }
